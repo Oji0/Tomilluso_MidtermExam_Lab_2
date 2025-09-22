@@ -17,6 +17,13 @@ export const createCommentForPost = asyncHandler(async (req, res) => {
   const postId = parseInt(req.params.postId, 10);
   const { text, authorId } = req.body;
 
-  const newComment = await commentService.createComment(postId, authorId, { text });
+  const newComment = await commentService.createComment({ text, postId, authorId });
+  res.status(201).json(new ApiResponse(201, newComment, 'Comment created successfully'));
+});
+
+export const createComment = asyncHandler(async (req, res) => {
+  const { postId, authorId, text } = req.body;
+
+  const newComment = await commentService.createComment({ text, postId, authorId });
   res.status(201).json(new ApiResponse(201, newComment, 'Comment created successfully'));
 });

@@ -5,8 +5,11 @@ import { validateComment } from '../middlewares/validator.middleware.js';
 const router = Router();
 
 router.get('/', commentController.getAllComments);
-router.get('/posts/:postId/comments', commentController.getCommentsForPost);
-router.post('/posts/:postId/comments', commentController.createCommentForPost);
+
+router.get('/posts/:postId/comments', commentController.getCommentsByPostId);
+
+router.post('/posts/:postId/comments', validateComment, commentController.createCommentForPost);
+
 router.post('/', validateComment, commentController.createComment);
 
 export default router;
