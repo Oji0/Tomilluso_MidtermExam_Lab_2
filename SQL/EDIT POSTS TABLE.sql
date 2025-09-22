@@ -1,5 +1,11 @@
-ALTER TABLE posts
+-- ALTER TABLE posts
+-- ADD COLUMN authorId INT NOT NULL,
+-- ADD CONSTRAINT fk_author
+-- FOREIGN KEY (authorId) REFERENCES users(id)
+-- ON DELETE CASCADE;
+
+ALTER TABLE comments
 ADD COLUMN authorId INT NOT NULL,
-ADD CONSTRAINT fk_author
+ADD CONSTRAINT fk_comment_author
 FOREIGN KEY (authorId) REFERENCES users(id)
 ON DELETE CASCADE;
